@@ -42,3 +42,26 @@ lm_eval --model vllm \
     --apply_chat_template \
     --confirm_run_unsafe_code
 ```
+
+## Romanized splits
+
+Every Indic language also has a romanized split (`<lang>_roman`, the prompt transliterated into Latin script; see the
+dataset card). Their tasks are `indicifeval_ground_<lang>_roman` and `indicifeval_trans_<lang>_roman`, e.g.
+
+```bash
+task_string="indicifeval_ground_hi_roman,indicifeval_trans_hi_roman"
+```
+
+The checkers (`custom_configs/*/instructions/<lang>_roman_instructions.py`, built by `roman_checkers.py`) are the
+native-language checkers with Latin-script rules:
+
+- Romanized spelling is not standardized, so text matches (keywords, keyword frequency, forbidden words, first word,
+  end phrase, postscript and section markers, constrained-response options) compare the response and the expected
+  text after lowercasing, removing Latin diacritics and collapsing doubled vowels (aa -> a, ee/ii -> i, oo/uu -> u).
+- Words and sentences are counted with the English rules; a danda in a romanized answer ends a sentence.
+- Constrained-response options are the canonical romanized options that every `<lang>_roman` prompt quotes.
+- Letter-frequency instructions use the first Latin letter of the native letter's romanization (e.g. क -> `k`).
+- Rows that ask for an answer in a native script keep their native-script kwargs and native checks.
+
+Tests: `pytest tests/test_roman_checkers.py` (set `INDICIFEVAL_DATA_DIR` to a local copy of the dataset to also check
+every romanized row).

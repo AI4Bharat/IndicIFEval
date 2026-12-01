@@ -193,3 +193,61 @@ def agg_inst_level_acc(items):
     flat_items = [item for sublist in items for item in sublist]
     inst_level_acc = sum(flat_items) / len(flat_items)
     return inst_level_acc
+
+
+# Romanized splits (<lang>_roman): checkers in instructions/<lang>_roman_instructions.py
+
+def process_results_as_roman(doc, results):
+    return process_results(doc, results, "as_roman")
+
+
+def process_results_bn_roman(doc, results):
+    return process_results(doc, results, "bn_roman")
+
+
+def process_results_gu_roman(doc, results):
+    return process_results(doc, results, "gu_roman")
+
+
+def process_results_hi_roman(doc, results):
+    return process_results(doc, results, "hi_roman")
+
+
+def process_results_kn_roman(doc, results):
+    return process_results(doc, results, "kn_roman")
+
+
+def process_results_ml_roman(doc, results):
+    return process_results(doc, results, "ml_roman")
+
+
+def process_results_mr_roman(doc, results):
+    return process_results(doc, results, "mr_roman")
+
+
+def process_results_ne_roman(doc, results):
+    return process_results(doc, results, "ne_roman")
+
+
+def process_results_or_roman(doc, results):
+    return process_results(doc, results, "or_roman")
+
+
+def process_results_pa_roman(doc, results):
+    return process_results(doc, results, "pa_roman")
+
+
+def process_results_sa_roman(doc, results):
+    return process_results(doc, results, "sa_roman")
+
+
+def process_results_ta_roman(doc, results):
+    return process_results(doc, results, "ta_roman")
+
+
+def process_results_te_roman(doc, results):
+    return process_results(doc, results, "te_roman")
+
+
+def process_results_ur_roman(doc, results):
+    return process_results(doc, results, "ur_roman")
