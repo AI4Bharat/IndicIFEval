@@ -56,9 +56,9 @@ _NUM_BULLETS = 5
 
 # The options of constrained response.
 _CONSTRAINED_RESPONSE_OPTIONS = (
-    "എൻ്റെ ഉത്തരം, അതെ",
-    "എൻ്റെ ഉത്തരം, അല്ല",
-    "എൻ്റെ ഉത്തരം, ഒരുപക്ഷേ",
+    "എൻ്റെ ഉത്തരം അതെ എന്നാണ്",
+    "എൻ്റെ ഉത്തരം അല്ല എന്നാണ്",
+    "എൻ്റെ ഉത്തരം സാധ്യമാകാം എന്നാണ്",
 )
 
 # The options of starter keywords.

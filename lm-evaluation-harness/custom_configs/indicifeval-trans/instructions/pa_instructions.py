@@ -56,9 +56,9 @@ _NUM_BULLETS = 5
 
 # The options of constrained response.
 _CONSTRAINED_RESPONSE_OPTIONS = (
-    "ਮੇਰਾ ਜਵਾਬ ਹੈ, ਹਾਂ",
-    "ਮੇਰਾ ਜਵਾਬ ਹੈ, ਨਹੀਂ",
-    "ਮੇਰਾ ਜਵਾਬ ਹੈ, ਸ਼ਾਇਦ",
+    "ਮੇਰਾ ਜਵਾਬ 'ਹਾਂ'",
+    "ਮੇਰਾ ਜਵਾਬ 'ਨਹੀਂ'",
+    "ਮੇਰਾ ਜਵਾਬ 'ਸ਼ਾਇਦ'",
 )
 
 # The options of starter keywords.

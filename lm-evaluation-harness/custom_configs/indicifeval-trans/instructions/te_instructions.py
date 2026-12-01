@@ -56,9 +56,9 @@ _NUM_BULLETS = 5
 
 # The options of constrained response.
 _CONSTRAINED_RESPONSE_OPTIONS = (
-    "నా సమాధానం, అవును",
-    "నా సమాధానం, కాదు",
-    "నా సమాధానం, బహుశా",
+    "నా సమాధానం 'అవును'",
+    "నా సమాధానం 'కాదు'",
+    "నా సమాధానం 'కావచ్చు'",
 )
 
 # The options of starter keywords.

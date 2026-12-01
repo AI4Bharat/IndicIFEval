@@ -56,9 +56,9 @@ _NUM_BULLETS = 5
 
 # The options of constrained response.
 _CONSTRAINED_RESPONSE_OPTIONS = (
-    "मम उत्तरम् अस्ति, आम्",
-    "मम उत्तरम् अस्ति, न",
-    "मम उत्तरम् अस्ति, कदाचित्",
+    "मम उत्तरं 'आम्\u200c'",  # ZWNJ after the virama, as in the prompts
+    "मम उत्तरं 'न'",
+    "मम उत्तरं 'सम्भवतः'",
 )
 
 # The options of starter keywords.
