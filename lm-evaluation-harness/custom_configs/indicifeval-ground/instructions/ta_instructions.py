@@ -1395,12 +1395,7 @@ class LetterFrequencyChecker(Instruction):
         Returns:
           A string representing the instruction description.
         """
-        if (
-            not letter
-            or len(letter) > 1
-            or ord(letter.lower()) < 97
-            or ord(letter.lower()) > 122
-        ):
+        if not letter or len(letter) > 1:
             self._letter = random.choice(list(string.ascii_letters))
         else:
             self._letter = letter.strip()
