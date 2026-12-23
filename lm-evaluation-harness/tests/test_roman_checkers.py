@@ -46,6 +46,21 @@ def _roman(subset_name):
     return importlib.import_module("instructions.roman_checkers")
 
 
+@pytest.mark.parametrize("lang", ["en", "hi", "hi_roman"])
+def test_explicit_zero_bullet_count(subset, lang):
+    _, utils, _ = subset
+    doc = {
+        "key": 1,
+        "instruction_id_list": ["detectable_format:number_bullet_lists"],
+        "prompt": "Use no bullet points.",
+        "kwargs": [{"num_bullets": 0, "num_sentences": None}],
+    }
+    result = utils.process_results(doc, ["A plain sentence."], lang)
+    assert result["inst_level_strict_acc"] == [True]
+    assert result["inst_level_loose_acc"] == [True]
+    assert utils.process_results(doc, ["- A bullet"], lang)["inst_level_strict_acc"] == [False]
+
+
 def test_normalize_roman(subset):
     rc = _roman(subset[0])
     assert rc.normalize_roman("Kitaab") == rc.normalize_roman("kitab") == "kitab"
