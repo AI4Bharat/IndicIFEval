@@ -4,12 +4,13 @@ import pathlib
 import importlib
 import sys
 
-# print(pathlib.Path(__file__))
-# Path to the instructions folder
-INSTR_PATH = str(pathlib.Path(__file__).parent)
-sys.path.append(INSTR_PATH)
+# Harness tasks share an interpreter. Qualify the registry by subset so
+# importing the second task cannot reuse the first task's checkers.
+INSTR_PATH = pathlib.Path(__file__).resolve().parent
+if str(INSTR_PATH.parent) not in sys.path:
+    sys.path.append(str(INSTR_PATH.parent))
 
-import instructions_registry
+instructions_registry = importlib.import_module(f"{INSTR_PATH.name}.instructions_registry")
 
 
 @dataclasses.dataclass

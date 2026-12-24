@@ -43,9 +43,10 @@ def load_instruction_module(lang):
     """
     Dynamically imports lm_eval.tasks.indicifeval.instructions.<lang>_instructions
     """
-    return importlib.import_module(
-        f"instructions.{lang}_instructions"
-    )
+    module = f"instructions.{lang}_instructions"
+    if __package__:
+        return importlib.import_module(f".{module}", __package__)
+    return importlib.import_module(module)
 
 def build_instruction_dict(instructions):
     """
