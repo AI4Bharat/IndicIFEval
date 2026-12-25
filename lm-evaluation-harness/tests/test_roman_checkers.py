@@ -56,6 +56,18 @@ def test_normalize_roman(subset):
     assert rc.normalize_roman("क़िला") == "क़िला"
 
 
+def test_decomposed_latin_diacritics(subset):
+    rc = _roman(subset[0])
+    assert rc.normalize_roman("A\u0304sa\u0304ni\u0304") == "asani"
+    assert rc.normalize_roman("t\u0323\u0307 ka\u0304 क़िला") == "t ka क़िला"
+    assert rc.normalize_roman("क़ क़") == "क़ क़"  # Do not normalize native forms.
+
+
+def test_decomposed_keyword(subset):
+    _, utils, _ = subset
+    assert _check(utils, "hi_roman", "keywords:existence", {"keywords": ["kitāb"]}, "Kita\u0304b hai.")
+
+
 def test_every_roman_language_is_registered(subset):
     _, _, registry = subset
     for lang in LANGS:

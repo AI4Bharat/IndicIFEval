@@ -28,8 +28,14 @@ import unicodedata
 
 def _strip_latin_diacritics(text):
     out = []
+    latin_base = False
     for ch in text:
-        if ord(ch) > 127 and unicodedata.name(ch, "").startswith("LATIN"):
+        # A decomposed Latin letter can be followed by several combining accents.
+        # Decomposing the entire string would also change native-script characters.
+        if latin_base and unicodedata.combining(ch):
+            continue
+        latin_base = ch.isalpha() if ch.isascii() else unicodedata.name(ch, "").startswith("LATIN")
+        if latin_base and not ch.isascii():
             out.extend(c for c in unicodedata.normalize("NFD", ch) if not unicodedata.category(c).startswith("M"))
         else:
             out.append(ch)
