@@ -115,22 +115,20 @@ def main():
         }
         
         for sentence in tqdm(lines_to_translate, desc=f"Translating with API to {tgt_lang_full}", unit="sentence"):
-            if sentence.startswith("Translate the following sentence into German and then criticize it"):
-                translation1 = translate_text_api(client, sentence.split(": ")[0], sarvam_translate_kwargs)
-                translation2 = translate_text_api(client, sentence.split(": ")[1], sarvam_translate_kwargs)
-                translation = translation1+": "+translation2
-            elif sentence.startswith("Can you provide a translation for \"今天天气很好\" in German"):  
-                translation1 = translate_text_api(client, sentence.split("? ")[0].replace("今天天气很好", "@"), sarvam_translate_kwargs)
-                translation2 = translate_text_api(client, sentence.split("? ")[1], sarvam_translate_kwargs)
-                translation = translation1.replace("@", "今天天气很好")+"? "+translation2
-            elif sentence.startswith("Can you expand the following sentences"):
-                translation1 = translate_text_api(client, sentence.split(": ")[0], sarvam_translate_kwargs)
-                translation2 = translate_text_api(client, sentence.split(": ")[1], sarvam_translate_kwargs)
-                translation = translation1+": "+translation2
-            elif sentence.startswith("Write a summary of the following text in a funny way"):
-                translation1 = translate_text_api(client, sentence.split(": ")[0], sarvam_translate_kwargs)
-                translation2 = translate_text_api(client, sentence.split(": ")[1], sarvam_translate_kwargs)
-                translation = translation1+": "+translation2
+            if sentence.startswith((
+                "Translate the following sentence into German and then criticize it",
+                "Can you expand the following sentences",
+                "Write a summary of the following text in a funny way",
+            )) and ": " in sentence:
+                prompt, body = sentence.split(": ", 1)
+                translation1 = translate_text_api(client, prompt, sarvam_translate_kwargs)
+                translation2 = translate_text_api(client, body, sarvam_translate_kwargs)
+                translation = translation1 + ": " + translation2
+            elif sentence.startswith('Can you provide a translation for "今天天气很好" in German') and "? " in sentence:
+                prompt, body = sentence.split("? ", 1)
+                translation1 = translate_text_api(client, prompt.replace("今天天气很好", "@"), sarvam_translate_kwargs)
+                translation2 = translate_text_api(client, body, sarvam_translate_kwargs)
+                translation = translation1.replace("@", "今天天气很好") + "? " + translation2
             elif "\n\n" in sentence and any([word in sentence.lower() for word in ["summary", "summarize"]]):
                 translation = "\n\n".join([translate_text_api(client, sent, sarvam_translate_kwargs) for sent in sentence.split("\n\n") if sent.strip()])
             else:    
